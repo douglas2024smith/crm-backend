@@ -1,0 +1,21 @@
+<!-- CRM Visitor Tracking Snippet -->
+<!-- Add this just before </head> on every page you want to track -->
+<script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+<script>
+(function () {
+  // ⚠️ Replace this with your deployed backend URL (e.g. https://your-crm-backend.onrender.com)
+  var CRM_BACKEND_URL = "https://your-crm-backend.onrender.com";
+
+  var socket = io(CRM_BACKEND_URL, { transports: ["websocket", "polling"] });
+
+  socket.on("connect", function () {
+    socket.emit("visitor:join", { page: window.location.href });
+  });
+
+  // Keep the session alive
+  setInterval(function () {
+    socket.emit("visitor:heartbeat");
+  }, 20000);
+})();
+</script>
+<!-- End CRM Visitor Tracking Snippet -->
